@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIRATINI WORSHIP</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff6a00">
+<style>
+body {margin:0;background:#0a0a0a;color:#fff;font-family:Arial;}
+header {padding:20px;text-align:center;border-bottom:2px solid #ff6a00;}
+h1 {color:#ff6a00;}
+.container {padding:15px;max-width:900px;margin:auto;}
+.card {background:#141414;padding:15px;border-radius:14px;margin-bottom:15px;}
+input,select,textarea {width:100%;padding:10px;margin:6px 0;border-radius:8px;border:none;background:#1f1f1f;color:#fff;}
+button {background:#ff6a00;color:#fff;padding:10px;border:none;border-radius:8px;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🔥 PIRATINI WORSHIP</h1>
+<p>App Oficial</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🎶 Setlist</h2>
+<input id="music" placeholder="Nome da música">
+<button onclick="buscar()">Buscar no YouTube</button>
+</div>
+
+</div>
+
+<script>
+function buscar(){
+ let nome = document.getElementById("music").value;
+ let url = "https://www.youtube.com/results?search_query=" + encodeURIComponent(nome);
+ window.open(url,"_blank");
+}
+
+if ("serviceWorker" in navigator) {
+ navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>
